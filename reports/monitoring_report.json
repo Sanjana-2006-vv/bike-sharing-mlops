@@ -1,0 +1,313 @@
+{
+  "generated_at": "2026-12-11T06:30:49.353236+00:00",
+  "active_model_version": 10,
+  "overall_status": "RETRAINING_REQUIRED",
+  "retraining_required": true,
+  "thresholds": {
+    "max_rmse_relative_increase": 0.25,
+    "max_mae_relative_increase": 0.25,
+    "min_r2_score": 0.75,
+    "max_r2_drop": 0.1,
+    "max_abs_bias_ratio": 0.2,
+    "psi_warning_threshold": 0.1,
+    "psi_critical_threshold": 0.25,
+    "ks_pvalue_threshold": 0.001
+  },
+  "reference_dataset": {
+    "path": "C:\\Users\\Hrithik R\\Downloads\\ML\\bike-sharing-mlops\\bike-sharing-mlops\\data\\processed\\reference_test.csv",
+    "metrics": {
+      "rmse": 39.7744,
+      "mae": 24.5774,
+      "median_ae": 14.0354,
+      "r2": 0.9079,
+      "mape": 28.3312,
+      "mean_bias": -3.1544,
+      "n_samples": 1297
+    }
+  },
+  "batch_evaluations": [
+    {
+      "batch_name": "new_stable_batch (2011 Holdout)",
+      "status": "HEALTHY",
+      "retraining_required": false,
+      "recommendation": "Model performance and data distributions are stable. No retraining needed.",
+      "reference_metrics": {
+        "rmse": 39.7744,
+        "mae": 24.5774,
+        "median_ae": 14.0354,
+        "r2": 0.9079,
+        "mape": 28.3312,
+        "mean_bias": -3.1544,
+        "n_samples": 1297
+      },
+      "new_batch_metrics": {
+        "rmse": 38.6061,
+        "mae": 23.0494,
+        "median_ae": 11.7737,
+        "r2": 0.9221,
+        "mape": 25.2571,
+        "mean_bias": -4.7289,
+        "n_samples": 1297
+      },
+      "performance_changes": {
+        "rmse_delta": -1.1683,
+        "rmse_relative_change_pct": -2.94,
+        "mae_delta": -1.528,
+        "mae_relative_change_pct": -6.22,
+        "r2_delta": 0.0142,
+        "bias_shift": -1.5745,
+        "abs_bias_ratio_pct": 3.38
+      },
+      "breached_rules": [],
+      "drift_summary": {
+        "max_feature_psi": 0.0176,
+        "drifted_feature_count": 0,
+        "drifted_features": [],
+        "target_drift": {
+          "psi": 0.021,
+          "ks_statistic": 0.0316,
+          "ks_pvalue": 0.5362,
+          "ref_mean": 139.8281,
+          "new_mean": 144.2467,
+          "mean_shift_z": 0.0337,
+          "drift_level": "STABLE"
+        },
+        "features": {
+          "temp": {
+            "psi": 0.0098,
+            "ks_statistic": 0.0254,
+            "ks_pvalue": 0.7954,
+            "ref_mean": 0.4849,
+            "new_mean": 0.489,
+            "mean_shift_z": 0.0205,
+            "drift_level": "STABLE"
+          },
+          "atemp": {
+            "psi": 0.0158,
+            "ks_statistic": 0.0301,
+            "ks_pvalue": 0.6009,
+            "ref_mean": 0.4651,
+            "new_mean": 0.4699,
+            "mean_shift_z": 0.0273,
+            "drift_level": "STABLE"
+          },
+          "hum": {
+            "psi": 0.0176,
+            "ks_statistic": 0.0517,
+            "ks_pvalue": 0.06278,
+            "ref_mean": 0.6391,
+            "new_mean": 0.6489,
+            "mean_shift_z": 0.0481,
+            "drift_level": "STABLE"
+          },
+          "windspeed": {
+            "psi": 0.0122,
+            "ks_statistic": 0.0162,
+            "ks_pvalue": 0.9957,
+            "ref_mean": 0.188,
+            "new_mean": 0.1877,
+            "mean_shift_z": -0.0021,
+            "drift_level": "STABLE"
+          },
+          "hr": {
+            "psi": 0.0097,
+            "ks_statistic": 0.0424,
+            "ks_pvalue": 0.194,
+            "ref_mean": 11.7008,
+            "new_mean": 11.266,
+            "mean_shift_z": -0.0626,
+            "drift_level": "STABLE"
+          },
+          "mnth": {
+            "psi": 0.0167,
+            "ks_statistic": 0.037,
+            "ks_pvalue": 0.337,
+            "ref_mean": 6.4333,
+            "new_mean": 6.6484,
+            "mean_shift_z": 0.0624,
+            "drift_level": "STABLE"
+          },
+          "yr": {
+            "psi": 0.0,
+            "ks_statistic": 0.0,
+            "ks_pvalue": 1.0,
+            "ref_mean": 0.0,
+            "new_mean": 0.0,
+            "mean_shift_z": 0.0,
+            "drift_level": "STABLE"
+          },
+          "season": {
+            "psi": 0.0164,
+            "ks_statistic": 0.0524,
+            "ks_pvalue": 0.05657,
+            "ref_mean": 2.4487,
+            "new_mean": 2.5736,
+            "mean_shift_z": 0.1126,
+            "drift_level": "STABLE"
+          },
+          "weathersit": {
+            "psi": 0.0009,
+            "ks_statistic": 0.0139,
+            "ks_pvalue": 0.9996,
+            "ref_mean": 1.4441,
+            "new_mean": 1.4217,
+            "mean_shift_z": -0.0336,
+            "drift_level": "STABLE"
+          }
+        }
+      }
+    },
+    {
+      "batch_name": "new_drifted_batch (2012 Expansion)",
+      "status": "RETRAINING_REQUIRED",
+      "retraining_required": true,
+      "recommendation": "Performance degradation thresholds breached. Trigger retraining on combined historical and newly collected labeled data, validate, and promote new model version.",
+      "reference_metrics": {
+        "rmse": 39.7744,
+        "mae": 24.5774,
+        "median_ae": 14.0354,
+        "r2": 0.9079,
+        "mape": 28.3312,
+        "mean_bias": -3.1544,
+        "n_samples": 1297
+      },
+      "new_batch_metrics": {
+        "rmse": 58.8414,
+        "mae": 38.4369,
+        "median_ae": 23.5334,
+        "r2": 0.9349,
+        "mape": 19.4785,
+        "mean_bias": -4.0335,
+        "n_samples": 2562
+      },
+      "performance_changes": {
+        "rmse_delta": 19.067,
+        "rmse_relative_change_pct": 47.94,
+        "mae_delta": 13.8595,
+        "mae_relative_change_pct": 56.39,
+        "r2_delta": 0.027,
+        "bias_shift": -0.8791,
+        "abs_bias_ratio_pct": 2.88
+      },
+      "breached_rules": [
+        {
+          "rule": "max_rmse_relative_increase",
+          "threshold": "+25%",
+          "observed": "+47.9%",
+          "detail": "RMSE increased from 39.77 to 58.84."
+        },
+        {
+          "rule": "max_mae_relative_increase",
+          "threshold": "+25%",
+          "observed": "+56.4%",
+          "detail": "MAE increased from 24.58 to 38.44."
+        }
+      ],
+      "drift_summary": {
+        "max_feature_psi": 18.4169,
+        "drifted_feature_count": 7,
+        "drifted_features": [
+          "temp",
+          "atemp",
+          "hum",
+          "windspeed",
+          "mnth",
+          "yr",
+          "season"
+        ],
+        "target_drift": {
+          "psi": 0.6348,
+          "ks_statistic": 0.3391,
+          "ks_pvalue": 2.654e-88,
+          "ref_mean": 139.8281,
+          "new_mean": 286.5105,
+          "mean_shift_z": 1.1192,
+          "drift_level": "CRITICAL"
+        },
+        "features": {
+          "temp": {
+            "psi": 1.9363,
+            "ks_statistic": 0.4098,
+            "ks_pvalue": 4.566e-130,
+            "ref_mean": 0.4849,
+            "new_mean": 0.6546,
+            "mean_shift_z": 0.8625,
+            "drift_level": "CRITICAL"
+          },
+          "atemp": {
+            "psi": 1.4636,
+            "ks_statistic": 0.4024,
+            "ks_pvalue": 2.835e-125,
+            "ref_mean": 0.4651,
+            "new_mean": 0.612,
+            "mean_shift_z": 0.8374,
+            "drift_level": "CRITICAL"
+          },
+          "hum": {
+            "psi": 0.2163,
+            "ks_statistic": 0.0929,
+            "ks_pvalue": 6.419e-07,
+            "ref_mean": 0.6391,
+            "new_mean": 0.6265,
+            "mean_shift_z": -0.0623,
+            "drift_level": "MODERATE"
+          },
+          "windspeed": {
+            "psi": 0.0384,
+            "ks_statistic": 0.0707,
+            "ks_pvalue": 0.0003419,
+            "ref_mean": 0.188,
+            "new_mean": 0.1724,
+            "mean_shift_z": -0.1263,
+            "drift_level": "MODERATE"
+          },
+          "hr": {
+            "psi": 0.002,
+            "ks_statistic": 0.017,
+            "ks_pvalue": 0.9604,
+            "ref_mean": 11.7008,
+            "new_mean": 11.5375,
+            "mean_shift_z": -0.0235,
+            "drift_level": "STABLE"
+          },
+          "mnth": {
+            "psi": 4.6035,
+            "ks_statistic": 0.4217,
+            "ks_pvalue": 5.337e-138,
+            "ref_mean": 6.4333,
+            "new_mean": 7.9914,
+            "mean_shift_z": 0.452,
+            "drift_level": "CRITICAL"
+          },
+          "yr": {
+            "psi": 18.4169,
+            "ks_statistic": 1.0,
+            "ks_pvalue": 0.0,
+            "ref_mean": 0.0,
+            "new_mean": 1.0,
+            "mean_shift_z": 1.0,
+            "drift_level": "CRITICAL"
+          },
+          "season": {
+            "psi": 2.4787,
+            "ks_statistic": 0.3897,
+            "ks_pvalue": 2.789e-117,
+            "ref_mean": 2.4487,
+            "new_mean": 3.1175,
+            "mean_shift_z": 0.6027,
+            "drift_level": "CRITICAL"
+          },
+          "weathersit": {
+            "psi": 0.012,
+            "ks_statistic": 0.0511,
+            "ks_pvalue": 0.0213,
+            "ref_mean": 1.4441,
+            "new_mean": 1.3599,
+            "mean_shift_z": -0.1266,
+            "drift_level": "STABLE"
+          }
+        }
+      }
+    }
+  ]
+}

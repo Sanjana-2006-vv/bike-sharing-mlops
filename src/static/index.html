@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bike Sharing Demand — MLOps Studio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273449;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --crit: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: rgba(30, 41, 59, 0.9);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand h1 { margin: 0; font-size: 1.25rem; }
+    .brand p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.85rem; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .pill.ok { border-color: rgba(34, 197, 94, 0.45); color: #86efac; background: rgba(34, 197, 94, 0.12); }
+    .pill.warn { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; background: rgba(245, 158, 11, 0.12); }
+    .pill.crit { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; background: rgba(239, 68, 68, 0.15); }
+    main {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem 3rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+    .tabs {
+      display: flex;
+      gap: 0.6rem;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--accent-strong);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .card h2 { margin: 0 0 0.75rem; font-size: 1.08rem; }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .preset-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--accent); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 0.85rem;
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 0.48rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .hint { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
+    .actions {
+      margin-top: 1.15rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--accent-strong);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-danger {
+      background: #b91c1c;
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-danger:hover { background: #991b1b; }
+    .big-number {
+      font-size: 2.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0.35rem 0;
+    }
+    .kv-list {
+      display: grid;
+      gap: 0.45rem;
+      margin-top: 1rem;
+      font-size: 0.86rem;
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+    }
+    .kv-row span:first-child { color: var(--muted); }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin: 0.75rem 0;
+    }
+    .metric-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem;
+    }
+    .metric-box .label { font-size: 0.75rem; color: var(--muted); }
+    .metric-box .val { font-size: 1.2rem; font-weight: 700; margin-top: 0.15rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-top: 0.65rem;
+    }
+    th, td {
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .hidden { display: none; }
+    .alert-box {
+      margin-top: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .alert-box.crit { border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.08); }
+    .alert-box.ok { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.08); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Bike Sharing Demand — MLOps Pipeline</h1>
+      <p>FastAPI + joblib Inference &amp; Automated Drift / Retraining Monitor</p>
+    </div>
+    <div id="headerStatus">
+      <span class="pill" id="modelBadge">Loading model status...</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabPredictBtn" onclick="switchTab('predict')">Live Prediction UI</button>
+      <button class="tab-btn" id="tabMonitorBtn" onclick="switchTab('monitor')">Model Monitoring &amp; Retraining</button>
+    </div>
+
+    <section id="predictSection" class="grid-2">
+      <div class="card">
+        <h2>Input Features (Hourly Conditions)</h2>
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="applyPreset('rush')">Weekday Rush Hour (5 PM)</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('weekend')">Sunny Weekend Afternoon</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('winter')">Rainy Winter Night</button>
+        </div>
+        <form id="predictForm" onsubmit="submitPrediction(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label for="season">Season</label>
+              <select id="season">
+                <option value="1">1 - Spring</option>
+                <option value="2" selected>2 - Summer</option>
+                <option value="3">3 - Fall</option>
+                <option value="4">4 - Winter</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="yr">Year Regime</label>
+              <select id="yr">
+                <option value="0" selected>0 - 2011 Baseline</option>
+                <option value="1">1 - 2012+ Expansion</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mnth">Month (1-12)</label>
+              <input id="mnth" type="number" min="1" max="12" step="1" value="6" required />
+            </div>
+            <div class="field">
+              <label for="hr">Hour of Day (0-23)</label>
+              <input id="hr" type="number" min="0" max="23" step="1" value="17" required />
+            </div>
+            <div class="field">
+              <label for="weekday">Weekday (0=Sun..6=Sat)</label>
+              <input id="weekday" type="number" min="0" max="6" step="1" value="2" required />
+            </div>
+            <div class="field">
+              <label for="workingday">Working Day</label>
+              <select id="workingday">
+                <option value="1" selected>1 - Yes (Workday)</option>
+                <option value="0">0 - No (Weekend/Holiday)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="holiday">Public Holiday</label>
+              <select id="holiday">
+                <option value="0" selected>0 - No</option>
+                <option value="1">1 - Yes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="weathersit">Weather Situation</label>
+              <select id="weathersit">
+                <option value="1" selected>1 - Clear / Few Clouds</option>
+                <option value="2">2 - Mist / Cloudy</option>
+                <option value="3">3 - Light Rain / Snow</option>
+                <option value="4">4 - Heavy Rain / Storm</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="temp">Normalized Temp (0-1)</label>
+              <input id="temp" type="number" min="0" max="1" step="0.01" value="0.68" oninput="updateHints()" required />
+              <div class="hint" id="tempHint">~27.9 °C (×41)</div>
+            </div>
+            <div class="field">
+              <label for="atemp">Feels-Like Temp (0-1)</label>
+              <input id="atemp" type="number" min="0" max="1" step="0.01" value="0.64" oninput="updateHints()" required />
+              <div class="hint" id="atempHint">~32.0 °C (×50)</div>
+            </div>
+            <div class="field">
+              <label for="hum">Normalized Humidity (0-1)</label>
+              <input id="hum" type="number" min="0" max="1" step="0.01" value="0.52" oninput="updateHints()" required />
+              <div class="hint" id="humHint">52% relative humidity</div>
+            </div>
+            <div class="field">
+              <label for="windspeed">Normalized Windspeed (0-1)</label>
+              <input id="windspeed" type="number" min="0" max="1" step="0.01" value="0.19" oninput="updateHints()" required />
+              <div class="hint" id="windHint">~12.7 km/h (×67)</div>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn-primary">Predict Bike Demand</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Prediction Output</h2>
+        <div id="predictionPlaceholder" style="color: var(--muted); font-size: 0.9rem;">
+          Submit features to score via <code>POST /predict</code> using the loaded <code>model.joblib</code>.
+        </div>
+        <div id="predictionResult" class="hidden">
+          <div class="muted" style="font-size: 0.85rem; color: var(--muted);">Predicted Hourly Bike Rentals</div>
+          <div class="big-number" id="predRounded">--</div>
+          <div class="kv-list">
+            <div class="kv-row"><span>Exact Prediction</span><strong id="predExact">--</strong></div>
+            <div class="kv-row"><span>Active Model Version</span><strong id="predVersion">--</strong></div>
+            <div class="kv-row"><span>Inference Latency</span><strong id="predLatency">--</strong></div>
+          </div>
+        </div>
+        <div id="predictionError" class="alert-box crit hidden"></div>
+      </div>
+    </section>
+
+    <section id="monitorSection" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <div>
+            <h2 style="margin:0;">Model Performance &amp; Drift Comparison</h2>
+            <p style="margin:0.2rem 0 0; color:var(--muted); font-size:0.85rem;">
+              Compares original reference test dataset against newly collected production batches.
+            </p>
+          </div>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <button class="btn-primary" onclick="loadMonitoring(true)">Refresh Evaluation</button>
+            <button class="btn-danger" id="retrainBtn" onclick="triggerRetrain()">Retrain Model Now</button>
+          </div>
+        </div>
+
+        <div id="monitorContent" style="margin-top:1rem;">
+          Loading monitoring report...
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function switchTab(tab) {
+      const isPredict = tab === "predict";
+      document.getElementById("predictSection").classList.toggle("hidden", !isPredict);
+      document.getElementById("monitorSection").classList.toggle("hidden", isPredict);
+      document.getElementById("tabPredictBtn").classList.toggle("active", isPredict);
+      document.getElementById("tabMonitorBtn").classList.toggle("active", !isPredict);
+      if (!isPredict) {
+        loadMonitoring(false);
+      }
+    }
+
+    function updateHints() {
+      const t = parseFloat(document.getElementById("temp").value || 0);
+      const at = parseFloat(document.getElementById("atemp").value || 0);
+      const h = parseFloat(document.getElementById("hum").value || 0);
+      const w = parseFloat(document.getElementById("windspeed").value || 0);
+      document.getElementById("tempHint").textContent = `~${(t * 41).toFixed(1)} °C (×41)`;
+      document.getElementById("atempHint").textContent = `~${(at * 50).toFixed(1)} °C (×50)`;
+      document.getElementById("humHint").textContent = `${Math.round(h * 100)}% relative humidity`;
+      document.getElementById("windHint").textContent = `~${(w * 67).toFixed(1)} km/h (×67)`;
+    }
+
+    function applyPreset(name) {
+      const presets = {
+        rush: { season: 2, yr: 0, mnth: 6, hr: 17, weekday: 2, workingday: 1, holiday: 0, weathersit: 1, temp: 0.68, atemp: 0.64, hum: 0.52, windspeed: 0.19 },
+        weekend: { season: 3, yr: 0, mnth: 9, hr: 14, weekday: 6, workingday: 0, holiday: 0, weathersit: 1, temp: 0.72, atemp: 0.67, hum: 0.45, windspeed: 0.15 },
+        winter: { season: 4, yr: 0, mnth: 12, hr: 22, weekday: 4, workingday: 1, holiday: 0, weathersit: 3, temp: 0.22, atemp: 0.21, hum: 0.88, windspeed: 0.36 },
+      };
+      const p = presets[name];
+      for (const [k, v] of Object.entries(p)) {
+        document.getElementById(k).value = v;
+      }
+      updateHints();
+    }
+
+    async function refreshHealth() {
+      try {
+        const res = await fetch("/health");
+        const data = await res.json();
+        const badge = document.getElementById("modelBadge");
+        if (data.model_loaded) {
+          badge.className = "pill ok";
+          badge.textContent = `Model v${data.active_version} Loaded (joblib)`;
+        } else {
+          badge.className = "pill crit";
+          badge.textContent = "Model Not Loaded";
+        }
+      } catch (err) {
+        document.getElementById("modelBadge").textContent = "API Unreachable";
+      }
+    }
+
+    async function submitPrediction(e) {
+      e.preventDefault();
+      const errBox = document.getElementById("predictionError");
+      errBox.classList.add("hidden");
+
+      const payload = {
+        season: parseInt(document.getElementById("season").value, 10),
+        yr: parseInt(document.getElementById("yr").value, 10),
+        mnth: parseInt(document.getElementById("mnth").value, 10),
+        hr: parseInt(document.getElementById("hr").value, 10),
+        weekday: parseInt(document.getElementById("weekday").value, 10),
+        workingday: parseInt(document.getElementById("workingday").value, 10),
+        holiday: parseInt(document.getElementById("holiday").value, 10),
+        weathersit: parseInt(document.getElementById("weathersit").value, 10),
+        temp: parseFloat(document.getElementById("temp").value),
+        atemp: parseFloat(document.getElementById("atemp").value),
+        hum: parseFloat(document.getElementById("hum").value),
+        windspeed: parseFloat(document.getElementById("windspeed").value),
+      };
+
+      try {
+        const res = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Prediction failed");
+
+        document.getElementById("predictionPlaceholder").classList.add("hidden");
+        document.getElementById("predictionResult").classList.remove("hidden");
+        document.getElementById("predRounded").textContent = `${data.predicted_rentals_rounded} bikes/hr`;
+        document.getElementById("predExact").textContent = data.predicted_rentals.toFixed(2);
+        document.getElementById("predVersion").textContent = `v${data.model_version}`;
+        document.getElementById("predLatency").textContent = `${data.inference_latency_ms} ms`;
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove("hidden");
+      }
+    }
+
+    function statusClass(status) {
+      if (status === "RETRAINING_REQUIRED") return "crit";
+      if (status === "WARNING") return "warn";
+      return "ok";
+    }
+
+    async function loadMonitoring(refresh) {
+      const container = document.getElementById("monitorContent");
+      container.innerHTML = "Evaluating model across reference and newly collected batches...";
+      try {
+        const res = await fetch(`/monitoring/report?refresh=${refresh}`);
+        const report = await res.json();
+        const ref = report.reference_dataset.metrics;
+
+        let html = `
+          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem; flex-wrap:wrap;">
+            <span class="pill ${statusClass(report.overall_status)}">Overall Status: ${report.overall_status}</span>
+            <span class="pill">Active Model: v${report.active_model_version}</span>
+            <span class="pill">Thresholds: RMSE +${(report.thresholds.max_rmse_relative_increase * 100).toFixed(0)}%, R² ≥ ${report.thresholds.min_r2_score}, PSI ≥ ${report.thresholds.psi_critical_threshold}</span>
+          </div>
+          <h3>Original Reference Test Baseline (${ref.n_samples} rows)</h3>
+          <div class="metrics-row">
+            <div class="metric-box"><div class="label">RMSE</div><div class="val">${ref.rmse.toFixed(2)}</div></div>
+            <div class="metric-box"><div class="label">MAE</div><div class="val">${ref.mae.toFixed(2)}</div></div>
+            <div class="metric-box"><div class="label">R² Score</div><div class="val">${ref.r2.toFixed(4)}</div></div>
+            <div class="metric-box"><div class="label">Mean Bias</div><div class="val">${ref.mean_bias.toFixed(2)}</div></div>
+          </div>
+        `;
+
+        for (const ev of report.batch_evaluations) {
+          const m = ev.new_batch_metrics;
+          const ch = ev.performance_changes;
+          const rulesHtml = ev.breached_rules.length
+            ? `<ul>${ev.breached_rules.map(r => `<li><strong>${r.rule}</strong> (threshold ${r.threshold}, observed ${r.observed}): ${r.detail}</li>`).join("")}</ul>`
+            : `<p style="margin:0;">All accuracy and bias thresholds satisfied.</p>`;
+
+          const driftRows = Object.entries(ev.drift_summary.features)
+            .map(([feat, d]) => `<tr><td>${feat}</td><td>${d.ref_mean}</td><td>${d.new_mean}</td><td>${d.psi}</td><td>${d.ks_pvalue}</td><td>${d.drift_level}</td></tr>`)
+            .join("");
+
+          html += `
+            <div class="card" style="margin-top:1rem; background:var(--surface-alt);">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                <h3 style="margin:0;">${ev.batch_name} (${m.n_samples} rows)</h3>
+                <span class="pill ${statusClass(ev.status)}">${ev.status}</span>
+              </div>
+              <div class="metrics-row">
+                <div class="metric-box"><div class="label">RMSE (vs Ref)</div><div class="val">${m.rmse.toFixed(2)} (${ch.rmse_relative_change_pct >= 0 ? "+" : ""}${ch.rmse_relative_change_pct}%)</div></div>
+                <div class="metric-box"><div class="label">MAE (vs Ref)</div><div class="val">${m.mae.toFixed(2)} (${ch.mae_relative_change_pct >= 0 ? "+" : ""}${ch.mae_relative_change_pct}%)</div></div>
+                <div class="metric-box"><div class="label">R² (Delta)</div><div class="val">${m.r2.toFixed(4)} (${ch.r2_delta >= 0 ? "+" : ""}${ch.r2_delta.toFixed(4)})</div></div>
+                <div class="metric-box"><div class="label">Max Feature PSI</div><div class="val">${ev.drift_summary.max_feature_psi}</div></div>
+              </div>
+              <div class="alert-box ${ev.retraining_required ? "crit" : "ok"}">
+                <strong>Recommendation:</strong> ${ev.recommendation}
+                ${rulesHtml}
+              </div>
+              <details style="margin-top:0.65rem;">
+                <summary style="cursor:pointer; color:var(--accent); font-size:0.85rem;">View Feature Drift Breakdown (PSI &amp; KS Test)</summary>
+                <table>
+                  <thead><tr><th>Feature</th><th>Ref Mean</th><th>New Mean</th><th>PSI</th><th>KS p-value</th><th>Level</th></tr></thead>
+                  <tbody>${driftRows}</tbody>
+                </table>
+              </details>
+            </div>
+          `;
+        }
+        container.innerHTML = html;
+      } catch (err) {
+        container.innerHTML = `<div class="alert-box crit">Failed to load monitoring report: ${err.message}</div>`;
+      }
+    }
+
+    async function triggerRetrain() {
+      const btn = document.getElementById("retrainBtn");
+      btn.disabled = true;
+      btn.textContent = "Retraining...";
+      try {
+        const res = await fetch("/retrain", { method: "POST" });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Retraining failed");
+        await refreshHealth();
+        await loadMonitoring(false);
+      } catch (err) {
+        alert("Retraining error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Retrain Model Now";
+      }
+    }
+
+    refreshHealth();
+    updateHints();
+  </script>
+</body>
+</html>

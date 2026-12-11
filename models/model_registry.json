@@ -1,0 +1,698 @@
+{
+  "active_version": 10,
+  "active_model": {
+    "version": 10,
+    "trained_at": "2026-12-11T06:28:48.208810+00:00",
+    "reason": "api_triggered_retraining",
+    "model_type": "BikeDemandModel (Harmonics + RandomFourierFeatures + SVD RidgeCV)",
+    "best_alpha": 0.25,
+    "n_rff_components": 700,
+    "train_samples": 9910,
+    "reference_test_samples": 1297,
+    "train_metrics": {
+      "rmse": 44.5449,
+      "mae": 27.3437,
+      "median_ae": 14.9515,
+      "r2": 0.936,
+      "mape": 24.5285,
+      "mean_bias": -3.6233,
+      "n_samples": 9910
+    },
+    "reference_test_metrics": {
+      "rmse": 39.7744,
+      "mae": 24.5774,
+      "median_ae": 14.0354,
+      "r2": 0.9079,
+      "mape": 28.3312,
+      "mean_bias": -3.1544,
+      "n_samples": 1297
+    },
+    "new_regime_holdout_metrics": {
+      "rmse": 77.6805,
+      "mae": 48.2831,
+      "median_ae": 26.3467,
+      "r2": 0.863,
+      "mape": 28.7387,
+      "mean_bias": -17.3929,
+      "n_samples": 2621
+    },
+    "model_path": "C:\\Users\\Hrithik R\\Downloads\\ML\\bike-sharing-mlops\\bike-sharing-mlops\\models\\model.joblib",
+    "reference_profile": {
+      "temp": {
+        "mean": 0.484934,
+        "std": 0.196705,
+        "min": 0.02,
+        "max": 0.96,
+        "median": 0.48,
+        "bin_edges": [
+          null,
+          0.22,
+          0.3,
+          0.34,
+          0.42,
+          0.48,
+          0.56,
+          0.62,
+          0.68,
+          0.74,
+          null
+        ],
+        "expected_proportions": [
+          0.07941403238242097,
+          0.1087124132613724,
+          0.07016191210485737,
+          0.14109483423284502,
+          0.08943716268311488,
+          0.10717039321511179,
+          0.08249807247494217,
+          0.11873554356206631,
+          0.08635312259059368,
+          0.1164225134926754
+        ]
+      },
+      "atemp": {
+        "mean": 0.465095,
+        "std": 0.175413,
+        "min": 0.0303,
+        "max": 1.0,
+        "median": 0.4697,
+        "bin_edges": [
+          null,
+          0.2273,
+          0.2879,
+          0.3485,
+          0.4242,
+          0.4697,
+          0.5152,
+          0.5909,
+          0.6364,
+          0.697,
+          null
+        ],
+        "expected_proportions": [
+          0.08249807247494217,
+          0.09791827293754819,
+          0.11488049344641481,
+          0.1040863531225906,
+          0.08943716268311488,
+          0.07016191210485737,
+          0.13338473400154202,
+          0.1056283731688512,
+          0.1002313030069391,
+          0.1017733230531997
+        ]
+      },
+      "hum": {
+        "mean": 0.639144,
+        "std": 0.202957,
+        "min": 0.0,
+        "max": 1.0,
+        "median": 0.64,
+        "bin_edges": [
+          null,
+          0.37,
+          0.45,
+          0.51,
+          0.58,
+          0.64,
+          0.7,
+          0.77,
+          0.83,
+          0.93,
+          null
+        ],
+        "expected_proportions": [
+          0.09175019275250579,
+          0.10331534309946029,
+          0.09560524286815729,
+          0.10100231303006939,
+          0.09868928296067848,
+          0.09097918272937548,
+          0.10717039321511179,
+          0.08404009252120277,
+          0.1218195836545875,
+          0.1056283731688512
+        ]
+      },
+      "windspeed": {
+        "mean": 0.187959,
+        "std": 0.122819,
+        "min": 0.0,
+        "max": 0.7463,
+        "median": 0.1642,
+        "bin_edges": [
+          null,
+          0.0,
+          0.0896,
+          0.1045,
+          0.1343,
+          0.1642,
+          0.2239,
+          0.2537,
+          0.2836,
+          0.34032000000000273,
+          null
+        ],
+        "expected_proportions": [
+          0.0,
+          0.1395528141865844,
+          0.08404009252120277,
+          0.07864302235929067,
+          0.10254433307632999,
+          0.19043947571318426,
+          0.08018504240555127,
+          0.07864302235929067,
+          0.14572089437162683,
+          0.1002313030069391
+        ]
+      },
+      "hr": {
+        "mean": 11.700848,
+        "std": 6.951419,
+        "min": 0.0,
+        "max": 23.0,
+        "median": 12.0,
+        "bin_edges": [
+          null,
+          2.0,
+          4.199999999999989,
+          7.0,
+          9.0,
+          12.0,
+          14.0,
+          17.0,
+          19.0,
+          21.0,
+          null
+        ],
+        "expected_proportions": [
+          0.08095605242868158,
+          0.1195065535851966,
+          0.08481110254433308,
+          0.08404009252120277,
+          0.11719352351580571,
+          0.08172706245181187,
+          0.12567463377023902,
+          0.09097918272937548,
+          0.08404009252120277,
+          0.13107170393215112
+        ]
+      },
+      "mnth": {
+        "mean": 6.433308,
+        "std": 3.447198,
+        "min": 1.0,
+        "max": 12.0,
+        "median": 6.0,
+        "bin_edges": [
+          null,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          9.0,
+          10.0,
+          11.0,
+          null
+        ],
+        "expected_proportions": [
+          0.08172706245181187,
+          0.08789514263685427,
+          0.08558211256746338,
+          0.07941403238242097,
+          0.08712413261372398,
+          0.09868928296067848,
+          0.15805705474171164,
+          0.07401696222050887,
+          0.08095605242868158,
+          0.16653816499614496
+        ]
+      },
+      "yr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0,
+        "bin_edges": [],
+        "expected_proportions": []
+      },
+      "season": {
+        "mean": 2.448728,
+        "std": 1.109585,
+        "min": 1.0,
+        "max": 4.0,
+        "median": 2.0,
+        "bin_edges": [
+          null,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          null
+        ],
+        "expected_proportions": [
+          0.0,
+          0.26060138781804165,
+          0.26137239784117194,
+          0.24672320740169623,
+          0.2313030069390902
+        ]
+      },
+      "weathersit": {
+        "mean": 1.444102,
+        "std": 0.665366,
+        "min": 1.0,
+        "max": 3.0,
+        "median": 1.0,
+        "bin_edges": [
+          null,
+          1.0,
+          2.0,
+          null
+        ],
+        "expected_proportions": [
+          0.0,
+          0.653816499614495,
+          0.346183500385505
+        ]
+      },
+      "cnt": {
+        "mean": 139.828065,
+        "std": 131.065842,
+        "min": 1.0,
+        "max": 638.0,
+        "median": 107.0,
+        "bin_edges": [
+          null,
+          7.0,
+          23.0,
+          46.0,
+          72.39999999999998,
+          107.0,
+          141.60000000000014,
+          184.20000000000005,
+          234.79999999999995,
+          330.4000000000001,
+          null
+        ],
+        "expected_proportions": [
+          0.09020817270624518,
+          0.1094834232845027,
+          0.09868928296067848,
+          0.1017733230531997,
+          0.09946029298380879,
+          0.1002313030069391,
+          0.1002313030069391,
+          0.09946029298380879,
+          0.1002313030069391,
+          0.1002313030069391
+        ]
+      }
+    }
+  },
+  "history": [
+    {
+      "version": 1,
+      "trained_at": "2026-12-10T15:30:49.191458+00:00",
+      "reason": "initial_training",
+      "model_type": "BikeDemandModel (Harmonics + RandomFourierFeatures + SVD RidgeCV)",
+      "best_alpha": 0.25,
+      "n_rff_components": 700,
+      "train_samples": 6051,
+      "reference_test_samples": 1297,
+      "train_metrics": {
+        "rmse": 36.8915,
+        "mae": 22.9397,
+        "median_ae": 12.8034,
+        "r2": 0.9235,
+        "mape": 25.4805,
+        "mean_bias": -3.4447,
+        "n_samples": 6051
+      },
+      "reference_test_metrics": {
+        "rmse": 39.4049,
+        "mae": 24.9648,
+        "median_ae": 14.2144,
+        "r2": 0.9096,
+        "mape": 28.7151,
+        "mean_bias": -3.6477,
+        "n_samples": 1297
+      },
+      "new_regime_holdout_metrics": {
+        "rmse": 129.8589,
+        "mae": 88.7508,
+        "median_ae": 57.978,
+        "r2": 0.6173,
+        "mape": 38.9102,
+        "mean_bias": -85.4384,
+        "n_samples": 2621
+      },
+      "model_path": "C:\\Users\\Hrithik R\\.gemini\\antigravity\\scratch\\bike-sharing-mlops\\models\\model.joblib"
+    },
+    {
+      "version": 2,
+      "trained_at": "2026-12-11T02:23:24.101658+00:00",
+      "reason": "initial_training",
+      "model_type": "BikeDemandModel (Harmonics + RandomFourierFeatures + SVD RidgeCV)",
+      "best_alpha": 0.25,
+      "n_rff_components": 700,
+      "train_samples": 6051,
+      "reference_test_samples": 1297,
+      "train_metrics": {
+        "rmse": 36.8915,
+        "mae": 22.9397,
+        "median_ae": 12.8034,
+        "r2": 0.9235,
+        "mape": 25.4805,
+        "mean_bias": -3.4447,
+        "n_samples": 6051
+      },
+      "reference_test_metrics": {
+        "rmse": 39.4049,
+        "mae": 24.9648,
+        "median_ae": 14.2144,
+        "r2": 0.9096,
+        "mape": 28.7151,
+        "mean_bias": -3.6477,
+        "n_samples": 1297
+      },
+      "new_regime_holdout_metrics": {
+        "rmse": 129.8589,
+        "mae": 88.7508,
+        "median_ae": 57.978,
+        "r2": 0.6173,
+        "mape": 38.9102,
+        "mean_bias": -85.4384,
+        "n_samples": 2621
+      },
+      "model_path": "C:\\Users\\Hrithik R\\Downloads\\ML\\bike-sharing-mlops\\bike-sharing-mlops\\models\\model.joblib"
+    },
+    {
+      "version": 3,
+      "trained_at": "2026-12-11T06:14:26.455809+00:00",
+      "reason": "api_triggered_retraining",
+      "model_type": "BikeDemandModel (Harmonics + RandomFourierFeatures + SVD RidgeCV)",
+      "best_alpha": 0.25,
+      "n_rff_components": 700,
+      "train_samples": 9910,
+      "reference_test_samples": 1297,
+      "train_metrics": {
+        "rmse": 44.5449,
+        "mae": 27.3437,
+        "median_ae": 14.9515,
+        "r2": 0.936,
+        "mape": 24.5285,
+        "mean_bias": -3.6233,
+        "n_samples": 9910
+      },
+      "reference_test_metrics": {
+        "rmse": 39.7744,
+        "mae": 24.5774,
+        "median_ae": 14.0354,
+        "r2": 0.9079,
+        "mape": 28.3312,
+        "mean_bias": -3.1544,
+        "n_samples": 1297
+      },
+      "new_regime_holdout_metrics": {
+        "rmse": 77.6805,
+        "mae": 48.2831,
+        "median_ae": 26.3467,
+        "r2": 0.863,
+        "mape": 28.7387,
+        "mean_bias": -17.3929,
+        "n_samples": 2621
+      },
+      "model_path": "C:\\Users\\Hrithik R\\Downloads\\ML\\bike-sharing-mlops\\bike-sharing-mlops\\models\\model.joblib"
+    },
+    {
+      "version": 4,
+      "trained_at": "2026-12-11T06:14:47.231765+00:00",
+      "reason": "api_triggered_retraining",
+      "model_type": "BikeDemandModel (Harmonics + RandomFourierFeatures + SVD RidgeCV)",
+      "best_alpha": 0.25,
+      "n_rff_components": 700,
+      "train_samples": 9910,
+      "reference_test_samples": 1297,
+      "train_metrics": {
+        "rmse": 44.5449,
+        "mae": 27.3437,
+        "median_ae": 14.9515,
+        "r2": 0.936,
+        "mape": 24.5285,
+        "mean_bias": -3.6233,
+        "n_samples": 9910
+      },
+      "reference_test_metrics": {
+        "rmse": 39.7744,
+        "mae": 24.5774,
+        "median_ae": 14.0354,
+        "r2": 0.9079,
+        "mape": 28.3312,
+        "mean_bias": -3.1544,
+        "n_samples": 1297
+      },
+      "new_regime_holdout_metrics": {
+        "rmse": 77.6805,
+        "mae": 48.2831,
+        "median_ae": 26.3467,
+        "r2": 0.863,
+        "mape": 28.7387,
+        "mean_bias": -17.3929,
+        "n_samples": 2621
+      },
+      "model_path": "C:\\Users\\Hrithik R\\Downloads\\ML\\bike-sharing-mlops\\bike-sharing-mlops\\models\\model.joblib"
+    },
+    {
+      "version": 5,
+      "trained_at": "2026-12-11T06:15:18.918669+00:00",
+      "reason": "api_triggered_retraining",
+      "model_type": "BikeDemandModel (Harmonics + RandomFourierFeatures + SVD RidgeCV)",
+      "best_alpha": 0.25,
+      "n_rff_components": 700,
+      "train_samples": 9910,
+      "reference_test_samples": 1297,
+      "train_metrics": {
+        "rmse": 44.5449,
+        "mae": 27.3437,
+        "median_ae": 14.9515,
+        "r2": 0.936,
+        "mape": 24.5285,
+        "mean_bias": -3.6233,
+        "n_samples": 9910
+      },
+      "reference_test_metrics": {
+        "rmse": 39.7744,
+        "mae": 24.5774,
+        "median_ae": 14.0354,
+        "r2": 0.9079,
+        "mape": 28.3312,
+        "mean_bias": -3.1544,
+        "n_samples": 1297
+      },
+      "new_regime_holdout_metrics": {
+        "rmse": 77.6805,
+        "mae": 48.2831,
+        "median_ae": 26.3467,
+        "r2": 0.863,
+        "mape": 28.7387,
+        "mean_bias": -17.3929,
+        "n_samples": 2621
+      },
+      "model_path": "C:\\Users\\Hrithik R\\Downloads\\ML\\bike-sharing-mlops\\bike-sharing-mlops\\models\\model.joblib"
+    },
+    {
+      "version": 6,
+      "trained_at": "2026-12-11T06:16:02.648377+00:00",
+      "reason": "api_triggered_retraining",
+      "model_type": "BikeDemandModel (Harmonics + RandomFourierFeatures + SVD RidgeCV)",
+      "best_alpha": 0.25,
+      "n_rff_components": 700,
+      "train_samples": 9910,
+      "reference_test_samples": 1297,
+      "train_metrics": {
+        "rmse": 44.5449,
+        "mae": 27.3437,
+        "median_ae": 14.9515,
+        "r2": 0.936,
+        "mape": 24.5285,
+        "mean_bias": -3.6233,
+        "n_samples": 9910
+      },
+      "reference_test_metrics": {
+        "rmse": 39.7744,
+        "mae": 24.5774,
+        "median_ae": 14.0354,
+        "r2": 0.9079,
+        "mape": 28.3312,
+        "mean_bias": -3.1544,
+        "n_samples": 1297
+      },
+      "new_regime_holdout_metrics": {
+        "rmse": 77.6805,
+        "mae": 48.2831,
+        "median_ae": 26.3467,
+        "r2": 0.863,
+        "mape": 28.7387,
+        "mean_bias": -17.3929,
+        "n_samples": 2621
+      },
+      "model_path": "C:\\Users\\Hrithik R\\Downloads\\ML\\bike-sharing-mlops\\bike-sharing-mlops\\models\\model.joblib"
+    },
+    {
+      "version": 7,
+      "trained_at": "2026-12-11T06:24:17.332488+00:00",
+      "reason": "api_triggered_retraining",
+      "model_type": "BikeDemandModel (Harmonics + RandomFourierFeatures + SVD RidgeCV)",
+      "best_alpha": 0.25,
+      "n_rff_components": 700,
+      "train_samples": 9910,
+      "reference_test_samples": 1297,
+      "train_metrics": {
+        "rmse": 44.5449,
+        "mae": 27.3437,
+        "median_ae": 14.9515,
+        "r2": 0.936,
+        "mape": 24.5285,
+        "mean_bias": -3.6233,
+        "n_samples": 9910
+      },
+      "reference_test_metrics": {
+        "rmse": 39.7744,
+        "mae": 24.5774,
+        "median_ae": 14.0354,
+        "r2": 0.9079,
+        "mape": 28.3312,
+        "mean_bias": -3.1544,
+        "n_samples": 1297
+      },
+      "new_regime_holdout_metrics": {
+        "rmse": 77.6805,
+        "mae": 48.2831,
+        "median_ae": 26.3467,
+        "r2": 0.863,
+        "mape": 28.7387,
+        "mean_bias": -17.3929,
+        "n_samples": 2621
+      },
+      "model_path": "C:\\Users\\Hrithik R\\Downloads\\ML\\bike-sharing-mlops\\bike-sharing-mlops\\models\\model.joblib"
+    },
+    {
+      "version": 8,
+      "trained_at": "2026-12-11T06:25:38.013191+00:00",
+      "reason": "api_triggered_retraining",
+      "model_type": "BikeDemandModel (Harmonics + RandomFourierFeatures + SVD RidgeCV)",
+      "best_alpha": 0.25,
+      "n_rff_components": 700,
+      "train_samples": 9910,
+      "reference_test_samples": 1297,
+      "train_metrics": {
+        "rmse": 44.5449,
+        "mae": 27.3437,
+        "median_ae": 14.9515,
+        "r2": 0.936,
+        "mape": 24.5285,
+        "mean_bias": -3.6233,
+        "n_samples": 9910
+      },
+      "reference_test_metrics": {
+        "rmse": 39.7744,
+        "mae": 24.5774,
+        "median_ae": 14.0354,
+        "r2": 0.9079,
+        "mape": 28.3312,
+        "mean_bias": -3.1544,
+        "n_samples": 1297
+      },
+      "new_regime_holdout_metrics": {
+        "rmse": 77.6805,
+        "mae": 48.2831,
+        "median_ae": 26.3467,
+        "r2": 0.863,
+        "mape": 28.7387,
+        "mean_bias": -17.3929,
+        "n_samples": 2621
+      },
+      "model_path": "C:\\Users\\Hrithik R\\Downloads\\ML\\bike-sharing-mlops\\bike-sharing-mlops\\models\\model.joblib"
+    },
+    {
+      "version": 9,
+      "trained_at": "2026-12-11T06:26:40.504691+00:00",
+      "reason": "api_triggered_retraining",
+      "model_type": "BikeDemandModel (Harmonics + RandomFourierFeatures + SVD RidgeCV)",
+      "best_alpha": 0.25,
+      "n_rff_components": 700,
+      "train_samples": 9910,
+      "reference_test_samples": 1297,
+      "train_metrics": {
+        "rmse": 44.5449,
+        "mae": 27.3437,
+        "median_ae": 14.9515,
+        "r2": 0.936,
+        "mape": 24.5285,
+        "mean_bias": -3.6233,
+        "n_samples": 9910
+      },
+      "reference_test_metrics": {
+        "rmse": 39.7744,
+        "mae": 24.5774,
+        "median_ae": 14.0354,
+        "r2": 0.9079,
+        "mape": 28.3312,
+        "mean_bias": -3.1544,
+        "n_samples": 1297
+      },
+      "new_regime_holdout_metrics": {
+        "rmse": 77.6805,
+        "mae": 48.2831,
+        "median_ae": 26.3467,
+        "r2": 0.863,
+        "mape": 28.7387,
+        "mean_bias": -17.3929,
+        "n_samples": 2621
+      },
+      "model_path": "C:\\Users\\Hrithik R\\Downloads\\ML\\bike-sharing-mlops\\bike-sharing-mlops\\models\\model.joblib"
+    },
+    {
+      "version": 10,
+      "trained_at": "2026-12-11T06:28:48.208810+00:00",
+      "reason": "api_triggered_retraining",
+      "model_type": "BikeDemandModel (Harmonics + RandomFourierFeatures + SVD RidgeCV)",
+      "best_alpha": 0.25,
+      "n_rff_components": 700,
+      "train_samples": 9910,
+      "reference_test_samples": 1297,
+      "train_metrics": {
+        "rmse": 44.5449,
+        "mae": 27.3437,
+        "median_ae": 14.9515,
+        "r2": 0.936,
+        "mape": 24.5285,
+        "mean_bias": -3.6233,
+        "n_samples": 9910
+      },
+      "reference_test_metrics": {
+        "rmse": 39.7744,
+        "mae": 24.5774,
+        "median_ae": 14.0354,
+        "r2": 0.9079,
+        "mape": 28.3312,
+        "mean_bias": -3.1544,
+        "n_samples": 1297
+      },
+      "new_regime_holdout_metrics": {
+        "rmse": 77.6805,
+        "mae": 48.2831,
+        "median_ae": 26.3467,
+        "r2": 0.863,
+        "mape": 28.7387,
+        "mean_bias": -17.3929,
+        "n_samples": 2621
+      },
+      "model_path": "C:\\Users\\Hrithik R\\Downloads\\ML\\bike-sharing-mlops\\bike-sharing-mlops\\models\\model.joblib"
+    }
+  ]
+}
